@@ -17,7 +17,7 @@ public class Event {
     private EventLifecycleStatus lifecycleStatus = EventLifecycleStatus.DRAFT;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private transient EventState state;
+    private EventState state;
 
     public void publish() {
         requireState().publish(this);

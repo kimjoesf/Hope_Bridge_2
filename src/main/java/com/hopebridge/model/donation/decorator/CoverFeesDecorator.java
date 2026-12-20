@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class CoverFeesDecorator extends ContributionDecorator {
 
-    private final BigDecimal FEE_AMOUNT =  BigDecimal.valueOf(3);
+    private final BigDecimal FEE_AMOUNT =  BigDecimal.valueOf(7);
     public CoverFeesDecorator(Contribution contribution){
         super(contribution) ;
     }
