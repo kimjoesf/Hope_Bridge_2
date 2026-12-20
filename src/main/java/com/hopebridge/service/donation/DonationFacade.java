@@ -23,8 +23,7 @@ public class DonationFacade {
     private final PaymentService paymentService;
     private final NotificationSender notificationSender;
 
-    public DonationFacade(DonationService donationService, PaymentService paymentService,
-                          NotificationSender notificationSender) {
+    public DonationFacade(DonationService donationService, PaymentService paymentService, NotificationSender notificationSender) {
         ValidationUtil.requireNotNull(donationService, "Donation service");
         ValidationUtil.requireNotNull(paymentService, "Payment service");
         ValidationUtil.requireNotNull(notificationSender, "Notification sender");

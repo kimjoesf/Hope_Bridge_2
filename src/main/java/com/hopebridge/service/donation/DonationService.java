@@ -31,11 +31,11 @@ public class DonationService implements DonationQueries {
         ValidationUtil.requirePositive(donation.getBaseAmount(), "Base amount");
         ValidationUtil.requirePositive(donation.getFinalAmount(), "Final amount");
         if (donation.getReference() == null || donation.getReference().isBlank()) {
-            donation.setReference("DON-" + System.nanoTime());
+            donation.setReference("TX-" + System.nanoTime());
         }
-        if (donation.getReceiptNumber() == null || donation.getReceiptNumber().isBlank()) {
-            donation.setReceiptNumber("RCP-" + System.nanoTime());
-        }
+        // if (donation.getReceiptNumber() == null || donation.getReceiptNumber().isBlank()) {
+        //     donation.setReceiptNumber("RCP-" + System.nanoTime());
+        // }
         if (donation.getCreatedAt() == null) {
             donation.setCreatedAt(LocalDateTime.now());
         }
@@ -129,7 +129,8 @@ public class DonationService implements DonationQueries {
         String sql = "SELECT COALESCE(SUM(final_amount), 0) FROM donations WHERE status = 'COMPLETED'";
         try (PreparedStatement statement = connection.prepareStatement(sql);
              ResultSet rs = statement.executeQuery()) {
-            return rs.next() ? rs.getBigDecimal(1) : BigDecimal.ZERO;
+             rs.next() ;
+            return rs.getBigDecimal(1);
         } catch (SQLException ex) {
             throw new IllegalStateException("Unable to sum completed donations", ex);
         }

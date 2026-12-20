@@ -11,7 +11,7 @@ import com.hopebridge.model.core.VolunteerUser;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-public final class UserFactory {
+public class UserFactory {
 
     public User createUser(Role role) {
         Objects.requireNonNull(role, "role must not be null");
@@ -23,15 +23,8 @@ public final class UserFactory {
         };
     }
 
-    public User createUser(int id,
-                           String fullName,
-                           String email,
-                           String passwordHash,
-                           Role role,
-                           String phone,
-                           CommunicationChannel preferredChannel,
-                           boolean active,
-                           LocalDateTime createdAt) {
+    public User createUser(int id, String fullName,String email,String passwordHash,Role role,
+    String phone,CommunicationChannel preferredChannel,boolean active,LocalDateTime createdAt) {
         User user = createUser(role);
         user.setId(id);
         user.setFullName(fullName);

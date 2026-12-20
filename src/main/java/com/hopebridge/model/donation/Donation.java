@@ -16,8 +16,10 @@ public class Donation {
     private String itemDescription;
     private String checkNumber;
     private DonationStatus status = DonationStatus.PENDING;
+    // to be changed for a single transaction reference
     private String reference;
     private String receiptNumber;
+    // to be changed for a single transaction reference
     private LocalDateTime createdAt;
 
     public int getId() {

@@ -11,7 +11,7 @@ public class InKindContribution implements Contribution {
     public InKindContribution(BigDecimal amount, String itemDescription ){
         ValidationUtil.requirePositive(amount, "Estimated value");
         this.estimatedValue = amount ;
-        this.itemDescription = ValidationUtil.requireNotBlank(itemDescription, "Item description"); ;
+        this.itemDescription = ValidationUtil.requireNotBlank(itemDescription, "Item description"); 
     }
     @Override
     public BigDecimal getAmount() {
