@@ -5,3 +5,7 @@ target/
 data/
 .idea/
 *.iml
+.vscode/
+out/
+.github/modernize/
+DO_NOT_COMMIT/
