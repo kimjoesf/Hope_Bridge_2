@@ -16,10 +16,7 @@ public class Donation {
     private String itemDescription;
     private String checkNumber;
     private DonationStatus status = DonationStatus.PENDING;
-    // to be changed for a single transaction reference
     private String reference;
-    private String receiptNumber;
-    // to be changed for a single transaction reference
     private LocalDateTime createdAt;
 
     public int getId() {
@@ -124,14 +121,6 @@ public class Donation {
 
     public void setReference(String reference) {
         this.reference = reference;
-    }
-
-    public String getReceiptNumber() {
-        return receiptNumber;
-    }
-
-    public void setReceiptNumber(String receiptNumber) {
-        this.receiptNumber = receiptNumber;
     }
 
     public LocalDateTime getCreatedAt() {

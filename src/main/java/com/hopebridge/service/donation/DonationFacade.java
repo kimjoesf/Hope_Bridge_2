@@ -61,7 +61,7 @@ public class DonationFacade {
                 donationService.updateStatus(donationId, DonationStatus.COMPLETED);
                 donation.setStatus(DonationStatus.COMPLETED);
                 notifyDonor(donation, "Donation received",
-                        "Thank you! Your online donation was completed. Receipt number: " + donation.getReceiptNumber());
+                        "Thank you! Your online donation was completed. Reference: " + donation.getReference());
             } else {
                 donationService.updateStatus(donationId, DonationStatus.FAILED);
                 donation.setStatus(DonationStatus.FAILED);
@@ -70,7 +70,7 @@ public class DonationFacade {
             }
         } else {
             notifyDonor(donation, "Donation received",
-                    "Thank you! Your donation was recorded. Receipt number: " + donation.getReceiptNumber());
+                    "Thank you! Your donation was recorded. Reference: " + donation.getReference());
         }
         return donation;
     }
@@ -79,7 +79,6 @@ public class DonationFacade {
         ValidationUtil.requireNotNull(donation, "Donation");
         StringBuilder receipt = new StringBuilder();
         receipt.append("   HOPEBRIDGE DONATION RECEIPT   \n");
-        receipt.append("Receipt number: ").append(donation.getReceiptNumber()).append('\n');
         receipt.append("Reference: ").append(donation.getReference()).append('\n');
         receipt.append("Date: ").append(donation.getCreatedAt()).append('\n');
         receipt.append("Method: ").append(donation.getMethod().getLabel()).append('\n');

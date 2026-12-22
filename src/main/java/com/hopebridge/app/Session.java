@@ -26,8 +26,8 @@ public class Session {
         return currentUser != null && currentUser.isAdmin();
     }
 
-    public  User getCurrentUser() {
-        return currentUser;
+    public Optional<User> getCurrentUser() {
+        return Optional.ofNullable(currentUser);
     }
 
     public int getCurrentUserId() {

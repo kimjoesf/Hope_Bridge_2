@@ -10,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
@@ -48,7 +49,7 @@ public class DonationModulePanel extends JPanel {
 
     public DonationModulePanel() {
         super(new BorderLayout());
-        String[] columns = {"ID", "Date", "Method", "Final amount", "Status", "Receipt number"};
+        String[] columns = {"ID", "Date", "Method", "Final amount", "Status", "Reference"};
         historyTableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -63,6 +64,7 @@ public class DonationModulePanel extends JPanel {
         tabs.addTab("Donation History", buildHistoryTab());
         tabs.addTab("Receipt", buildReceiptTab());
         add(tabs, BorderLayout.CENTER);
+        methodCombo.addActionListener(event -> updateMethodFieldsVisibility());
         updateMethodFieldsVisibility();
     }
 
@@ -187,10 +189,6 @@ public class DonationModulePanel extends JPanel {
         refreshButton.addActionListener(listener);
     }
 
-    public void addMethodChangeListener(ActionListener listener) {
-        methodCombo.addActionListener(listener);
-    }
-
     public void showHistory(List<Donation> donations) {
         historyTableModel.setRowCount(0);
         for (Donation donation : donations) {
@@ -200,7 +198,7 @@ public class DonationModulePanel extends JPanel {
                     donation.getMethod().getLabel(),
                     donation.getFinalAmount(),
                     donation.getStatus(),
-                    donation.getReceiptNumber()
+                    donation.getReference()
             });
         }
     }
@@ -208,6 +206,18 @@ public class DonationModulePanel extends JPanel {
     public void showReceipt(String receiptText) {
         receiptArea.setText(receiptText);
         receiptArea.setCaretPosition(0);
+    }
+
+    public void showSuccess(String message) {
+        JOptionPane.showMessageDialog(this, message, "Donation successful", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    public void showWarning(String message) {
+        JOptionPane.showMessageDialog(this, message, "Invalid input", JOptionPane.WARNING_MESSAGE);
+    }
+
+    public void showError(String message) {
+        JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
     public void clearForm() {

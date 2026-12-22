@@ -33,15 +33,12 @@ public class DonationService implements DonationQueries {
         if (donation.getReference() == null || donation.getReference().isBlank()) {
             donation.setReference("TX-" + System.nanoTime());
         }
-        // if (donation.getReceiptNumber() == null || donation.getReceiptNumber().isBlank()) {
-        //     donation.setReceiptNumber("RCP-" + System.nanoTime());
-        // }
         if (donation.getCreatedAt() == null) {
             donation.setCreatedAt(LocalDateTime.now());
         }
         String sql = "INSERT INTO donations (donor_id, category_id, method, base_amount, final_amount,"
                 + " tax_deductible_amount, description, add_ons, item_description, check_number,"
-                + " status, reference, receipt_number, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+                + " status, reference, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
         try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             statement.setInt(1, donation.getDonorId());
             statement.setInt(2, donation.getCategoryId());
@@ -55,8 +52,7 @@ public class DonationService implements DonationQueries {
             statement.setString(10, donation.getCheckNumber());
             statement.setString(11, donation.getStatus().name());
             statement.setString(12, donation.getReference());
-            statement.setString(13, donation.getReceiptNumber());
-            statement.setString(14, DateTimeUtil.toDatabaseValue(donation.getCreatedAt()));
+            statement.setString(13, DateTimeUtil.toDatabaseValue(donation.getCreatedAt()));
             statement.executeUpdate();
             try (ResultSet keys = statement.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -169,7 +165,6 @@ public class DonationService implements DonationQueries {
         donation.setCheckNumber(rs.getString("check_number"));
         donation.setStatus(DonationStatus.valueOf(rs.getString("status")));
         donation.setReference(rs.getString("reference"));
-        donation.setReceiptNumber(rs.getString("receipt_number"));
         donation.setCreatedAt(DateTimeUtil.dateTimeFromDatabase(rs.getString("created_at")));
         return donation;
     }

@@ -10,7 +10,6 @@ import com.hopebridge.service.donation.DonationService;
 import com.hopebridge.shared.LookupCatalog; 
 import com.hopebridge.view.donation.DonationModulePanel;
 
-import javax.swing.JOptionPane;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -35,7 +34,6 @@ public class DonationController {
     private void wireListeners() {
         view.addDonateListener(event -> handleDonate());
         view.addRefreshListener(event -> refreshHistory());
-        view.addMethodChangeListener(event -> view.updateMethodFieldsVisibility());
     }
 
     private void loadCategories() {
@@ -60,14 +58,11 @@ public class DonationController {
             view.showReceipt(facade.buildReceiptText(saved));
             view.clearForm();
             refreshHistory();
-            JOptionPane.showMessageDialog(view,
-                    "Donation recorded. Receipt number: " + saved.getReceiptNumber(),
-                    "Donation successful", JOptionPane.INFORMATION_MESSAGE);
+            view.showSuccess("Donation recorded. Reference: " + saved.getReference());
         } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(view, ex.getMessage(), "Invalid input", JOptionPane.WARNING_MESSAGE);
+            view.showWarning(ex.getMessage());
         } catch (IllegalStateException ex) {
-            JOptionPane.showMessageDialog(view, "Could not save the donation. Please try again.",
-                    "Error", JOptionPane.ERROR_MESSAGE);
+            view.showError("Could not save the donation. Please try again.");
         }
     }
 
