@@ -51,6 +51,8 @@ public class VolunteerModulePanel extends JPanel {
 
     private final JButton refreshButton = new JButton("Refresh");
     private final JButton completeAssignmentButton = new JButton("Complete assignment");
+    private final JButton removeAssignmentButton = new JButton("Remove assignment");
+    private final JButton undoAssignmentButton = new JButton("Undo last action");
     private final JButton logHoursButton = new JButton("Log hours");
     private final JButton certificateButton = new JButton("View certificate");
     private final JButton assignButton = new JButton("Assign volunteer");
@@ -88,6 +90,8 @@ public class VolunteerModulePanel extends JPanel {
         JPanel topBar = new JPanel(new FlowLayout(FlowLayout.LEFT));
         topBar.add(refreshButton);
         topBar.add(completeAssignmentButton);
+        topBar.add(removeAssignmentButton);
+        topBar.add(undoAssignmentButton);
         topBar.add(certificateButton);
         activity.add(topBar, BorderLayout.NORTH);
 
@@ -307,6 +311,8 @@ public class VolunteerModulePanel extends JPanel {
         hoursField.setVisible(!admin);
         hourNoteField.setVisible(!admin);
         completeAssignmentButton.setVisible(!admin);
+        removeAssignmentButton.setVisible(admin);
+        undoAssignmentButton.setVisible(admin);
         certificateButton.setVisible(!admin);
         approvalButton.setVisible(admin);
     }
@@ -321,6 +327,18 @@ public class VolunteerModulePanel extends JPanel {
 
     public void addCompleteAssignmentListener(ActionListener listener) {
         completeAssignmentButton.addActionListener(listener);
+    }
+
+    public void addRemoveAssignmentListener(ActionListener listener) {
+        removeAssignmentButton.addActionListener(listener);
+    }
+
+    public void addUndoLastActionListener(ActionListener listener) {
+        undoAssignmentButton.addActionListener(listener);
+    }
+
+    public void setUndoEnabled(boolean enabled) {
+        undoAssignmentButton.setEnabled(enabled);
     }
 
     public void addLogHoursListener(ActionListener listener) {
