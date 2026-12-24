@@ -10,6 +10,7 @@ import com.hopebridge.model.volunteer.command.CommandManager;
 import com.hopebridge.model.volunteer.command.RemoveAssignmentCommand;
 import com.hopebridge.model.volunteer.VolunteerHour;
 import com.hopebridge.model.volunteer.VolunteerProfile;
+import com.hopebridge.service.core.LookupService;
 import com.hopebridge.service.volunteer.VolunteerService;
 import com.hopebridge.shared.EventCatalog;
 import com.hopebridge.shared.LookupCatalog;
@@ -33,20 +34,24 @@ public class VolunteerController {
 
     public VolunteerController(VolunteerModulePanel panel, VolunteerService volunteerService,
                                EventCatalog eventCatalog, NotificationSender notificationSender, Session session) {
+        this(panel, volunteerService, eventCatalog, notificationSender, new LookupService(), session);
+    }
+
+    public VolunteerController(VolunteerModulePanel panel, VolunteerService volunteerService,
+                               EventCatalog eventCatalog, NotificationSender notificationSender,
+                               LookupCatalog lookupCatalog, Session session) {
         this.panel = panel;
         this.volunteerService = volunteerService;
         this.eventCatalog = eventCatalog;
         this.notificationSender = notificationSender;
-        this.currentUser = session.getCurrentUser();
-        if (currentUser == null) {
-            throw new IllegalStateException("A user must be logged in to open the Volunteers tab");
-        }
+        this.currentUser = session.getCurrentUser()
+                .orElseThrow(() -> new IllegalStateException("A user must be logged in to open the Volunteers tab"));
         this.admin = currentUser.isAdmin();
 
         panel.setAdminMode(admin);
         panel.setLookupOptions(
-                volunteerService.getActiveLookupItems(LookupType.SKILL),
-                volunteerService.getActiveLookupItems(LookupType.AVAILABILITY_SLOT));
+                lookupCatalog.getActiveItems(LookupType.SKILL),
+                lookupCatalog.getActiveItems(LookupType.AVAILABILITY_SLOT));
         panel.setEvents(eventCatalog.listPublishedEvents());
         registerListeners();
         refresh();
