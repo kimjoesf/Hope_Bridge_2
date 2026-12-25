@@ -3,10 +3,12 @@ package com.hopebridge.app;
 import com.hopebridge.controller.beneficiary.BeneficiaryController;
 import com.hopebridge.controller.donation.DonationController;
 import com.hopebridge.controller.event.EventController;
+import com.hopebridge.controller.volunteer.VolunteerController;
 import com.hopebridge.database.Database;
 import com.hopebridge.factory.UserFactory;
 import com.hopebridge.model.core.SystemModule;
 import com.hopebridge.model.event.observer.AttendeeNotifier;
+import com.hopebridge.model.event.observer.VolunteerCallout;
 import com.hopebridge.service.core.AuthService;
 import com.hopebridge.service.core.LookupService;
 import com.hopebridge.service.core.ModuleSettingsService;
@@ -15,10 +17,12 @@ import com.hopebridge.service.event.EventService;
 import com.hopebridge.service.donation.DonationFacade;
 import com.hopebridge.service.donation.DonationService;
 import com.hopebridge.service.donation.PaymentService;
+import com.hopebridge.service.volunteer.VolunteerService;
 import com.hopebridge.shared.NotificationSender;
 import com.hopebridge.view.beneficiary.BeneficiaryModulePanel;
 import com.hopebridge.view.donation.DonationModulePanel;
 import com.hopebridge.view.event.EventModulePanel;
+import com.hopebridge.view.volunteer.VolunteerModulePanel;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -62,13 +66,12 @@ public final class Application {
             NotificationSender notificationSender = new ConsoleNotificationSender();
 
             // 5. Volunteers (Member 4):
-            // VolunteerService volunteerService = new VolunteerService(lookupService);
+            VolunteerService volunteerService = new VolunteerService(lookupService);
 
             // 6. Events (Member 3):
             EventService eventService = new EventService();
             eventService.addObserver(new AttendeeNotifier(notificationSender));
-            // VolunteerCallout stays disabled until Member 4's VolunteerService is merged:
-            // eventService.addObserver(new VolunteerCallout(notificationSender, volunteerService));
+            eventService.addObserver(new VolunteerCallout(notificationSender, volunteerService));
 
             // 7. Beneficiaries (Member 5):
             BeneficiaryService beneficiaryService = new BeneficiaryService(authService, lookupService, notificationSender);
@@ -101,11 +104,12 @@ public final class Application {
                 return panel;
             });
 
-            // frame.registerModuleTab(SystemModule.VOLUNTEERS, user -> {
-            //     VolunteerModulePanel panel = new VolunteerModulePanel();
-            //     new VolunteerController(panel, volunteerService, eventService, notificationSender, session);
-            //     return panel;
-            // });
+            frame.registerModuleTab(SystemModule.VOLUNTEERS, user -> {
+                VolunteerModulePanel panel = new VolunteerModulePanel();
+                new VolunteerController(panel, volunteerService, eventService, notificationSender,
+                        lookupService, session);
+                return panel;
+            });
 
             frame.registerModuleTab(SystemModule.BENEFICIARIES, user -> {
                 BeneficiaryModulePanel panel = new BeneficiaryModulePanel();
