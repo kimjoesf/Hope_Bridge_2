@@ -1,5 +1,6 @@
 package com.hopebridge.app;
 
+import com.hopebridge.controller.admin.AdminController;
 import com.hopebridge.controller.beneficiary.BeneficiaryController;
 import com.hopebridge.controller.communication.CommunicationController;
 import com.hopebridge.controller.donation.DonationController;
@@ -13,6 +14,9 @@ import com.hopebridge.model.event.observer.VolunteerCallout;
 import com.hopebridge.service.core.AuthService;
 import com.hopebridge.service.core.LookupService;
 import com.hopebridge.service.core.ModuleSettingsService;
+import com.hopebridge.service.admin.AdminAccessProxy;
+import com.hopebridge.service.admin.AdminOperations;
+import com.hopebridge.service.admin.AdminService;
 import com.hopebridge.service.beneficiary.BeneficiaryService;
 import com.hopebridge.service.communication.CommunicationService;
 import com.hopebridge.service.event.EventService;
@@ -21,6 +25,7 @@ import com.hopebridge.service.donation.DonationService;
 import com.hopebridge.service.donation.PaymentService;
 import com.hopebridge.service.volunteer.VolunteerService;
 import com.hopebridge.shared.NotificationSender;
+import com.hopebridge.view.admin.AdminModulePanel;
 import com.hopebridge.view.beneficiary.BeneficiaryModulePanel;
 import com.hopebridge.view.communication.CommunicationModulePanel;
 import com.hopebridge.view.donation.DonationModulePanel;
@@ -84,10 +89,10 @@ public final class Application {
             PaymentService paymentService = new PaymentService();
             DonationFacade donationFacade = new DonationFacade(donationService, paymentService, notificationSender);
 
-            // 9. Administration (Member 6):
-            // AdminService adminService = new AdminService(authService, moduleSettingsService, donationService,
-            //         paymentService, eventService, volunteerService, beneficiaryService, notificationSender);
-            // AdminOperations adminProxy = new AdminAccessProxy(adminService, session);
+            // 9. Administration:
+            AdminService adminService = new AdminService(authService, moduleSettingsService, donationService,
+                    paymentService, eventService, volunteerService, beneficiaryService, notificationSender);
+            AdminOperations adminProxy = new AdminAccessProxy(adminService, session);
 
             // 10. Shell
             MainFrame frame = new MainFrame(session, authService, lookupService, moduleSettingsService);
@@ -126,11 +131,11 @@ public final class Application {
                 return panel;
             });
 
-            // frame.registerAdminTab(user -> {
-            //     AdminModulePanel panel = new AdminModulePanel();
-            //     new AdminController(panel, adminProxy, frame::refreshTabs);
-            //     return panel;
-            // });
+            frame.registerAdminTab(user -> {
+                AdminModulePanel panel = new AdminModulePanel();
+                new AdminController(panel, adminProxy, frame::refreshTabs);
+                return panel;
+            });
 
             // Only Application shuts the database down.
             frame.addWindowListener(new WindowAdapter() {
