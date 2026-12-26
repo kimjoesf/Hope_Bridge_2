@@ -1,6 +1,7 @@
 package com.hopebridge.app;
 
 import com.hopebridge.controller.beneficiary.BeneficiaryController;
+import com.hopebridge.controller.communication.CommunicationController;
 import com.hopebridge.controller.donation.DonationController;
 import com.hopebridge.controller.event.EventController;
 import com.hopebridge.controller.volunteer.VolunteerController;
@@ -13,6 +14,7 @@ import com.hopebridge.service.core.AuthService;
 import com.hopebridge.service.core.LookupService;
 import com.hopebridge.service.core.ModuleSettingsService;
 import com.hopebridge.service.beneficiary.BeneficiaryService;
+import com.hopebridge.service.communication.CommunicationService;
 import com.hopebridge.service.event.EventService;
 import com.hopebridge.service.donation.DonationFacade;
 import com.hopebridge.service.donation.DonationService;
@@ -20,6 +22,7 @@ import com.hopebridge.service.donation.PaymentService;
 import com.hopebridge.service.volunteer.VolunteerService;
 import com.hopebridge.shared.NotificationSender;
 import com.hopebridge.view.beneficiary.BeneficiaryModulePanel;
+import com.hopebridge.view.communication.CommunicationModulePanel;
 import com.hopebridge.view.donation.DonationModulePanel;
 import com.hopebridge.view.event.EventModulePanel;
 import com.hopebridge.view.volunteer.VolunteerModulePanel;
@@ -61,9 +64,9 @@ public final class Application {
             LookupService lookupService = new LookupService();
             ModuleSettingsService moduleSettingsService = new ModuleSettingsService();
 
-            // 4. Communication (Member 6). Replace the stand-in when CommunicationService is merged:
-            // NotificationSender notificationSender = new CommunicationService(authService);
-            NotificationSender notificationSender = new ConsoleNotificationSender();
+            // 4. Communication:
+            CommunicationService communicationService = new CommunicationService(authService);
+            NotificationSender notificationSender = communicationService;
 
             // 5. Volunteers (Member 4):
             VolunteerService volunteerService = new VolunteerService(lookupService);
@@ -117,11 +120,11 @@ public final class Application {
                 return panel;
             });
 
-            // frame.registerModuleTab(SystemModule.COMMUNICATION, user -> {
-            //     CommunicationModulePanel panel = new CommunicationModulePanel();
-            //     new CommunicationController(panel, communicationService, session);
-            //     return panel;
-            // });
+            frame.registerModuleTab(SystemModule.COMMUNICATION, user -> {
+                CommunicationModulePanel panel = new CommunicationModulePanel();
+                new CommunicationController(panel, communicationService, session);
+                return panel;
+            });
 
             // frame.registerAdminTab(user -> {
             //     AdminModulePanel panel = new AdminModulePanel();
