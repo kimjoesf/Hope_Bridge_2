@@ -90,7 +90,7 @@ Beneficiaries are `users` rows with role `BENEFICIARY`. Read their names and con
 - `AdminController` receives the **proxy**, never `AdminService` directly.
 - After the admin enables or disables a module, `AdminController` calls `onModulesChanged.run()`. `MainFrame` then rebuilds the tabs straight away, so no re-login is needed.
 - `CommunicationService` uses `UserGateway` to find each recipient's preferred channel (the Strategy pattern) and role.
-- Until `CommunicationService` is merged, `Application` uses a temporary `NotificationSender` that prints to the console. It gets deleted on merge.
+- `CommunicationService` is the app's only `NotificationSender`. It formats each message with the Strategy pattern and stores it in `notifications`.
 
 ## 3. Tabs shown by `MainFrame`
 
@@ -114,7 +114,7 @@ Beneficiaries are `users` rows with role `BENEFICIARY`. Read their names and con
 1.  Database.getInstance()
 2.  Session
 3.  UserFactory → AuthService → LookupService → ModuleSettingsService
-4.  CommunicationService(authService)                  // stand-in until merged
+4.  CommunicationService(authService)
 5.  VolunteerService(lookupService)
 6.  EventService()
       addObserver(new AttendeeNotifier(notificationSender))
@@ -130,7 +130,7 @@ Beneficiaries are `users` rows with role `BENEFICIARY`. Read their names and con
 ## 5. Merge order
 
 1. `feature/core-auth` merges first, so everyone can test inside the real app with a working login.
-2. `feature/communication-admin` (communication part) merges next, replacing the stand-in `NotificationSender`.
+2. `feature/communication-strategy` and `feature/admin-proxy` add the communication and administration modules.
 3. The other modules can merge in any order. Each merge only adds lines to `Application` and `MainFrame`, which Member 1 does.
 
 Until your module is merged, test your panel by running it in a small `JFrame` with its controller and a hard-coded `session.login(...)` using a seeded user (password `Hope@2026`).
@@ -151,7 +151,7 @@ Member 1's code is written against the assumptions below. Your wiring is already
 ### Member 2: Donations and payments
 
 - Wired as in section 2. On every login, `MainFrame` creates a new `DonationModulePanel` and `DonationController`, then calls `refreshHistory()`.
-- `NotificationSender` is the console stand-in until Member 6 merges. Each notification prints a `[NOTIFY -> user N] ...` line.
+- `NotificationSender` is `CommunicationService`. Each notification is saved to the recipient's inbox, formatted for their preferred channel.
 - `DonationController` uses `session.getCurrentUserId()`, so the admin's Donations tab shows the admin's own donations. If the admin should see all donations, that's a change for Member 2's controller.
 - Issues found while testing (see the summary from Member 1).
 
