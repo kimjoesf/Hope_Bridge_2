@@ -7,7 +7,10 @@
                 <mxCell id="fyk5E_dMJgB1VkvtvVn--7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
                     <mxGeometry height="3760" width="5560" as="geometry" />
                 </mxCell>
-                <mxCell id="frame0" parent="1" style="rounded=1;arcSize=2;html=1;fillColor=none;strokeColor=#b3b3b3;dashed=1;dashPattern=8 8;connectable=0;movable=0;editable=0;" value="" vertex="1">
+                <mxCell id="frame6" parent="1" style="rounded=1;arcSize=2;html=1;fillColor=none;strokeColor=#b3b3b3;dashed=1;dashPattern=8 8;connectable=0;movable=0;editable=0;" value="" vertex="1">
+    <mxGeometry height="1080" width="1220" x="4300" y="1440" as="geometry" />
+</mxCell>
+<mxCell id="frame0" parent="1" style="rounded=1;arcSize=2;html=1;fillColor=none;strokeColor=#b3b3b3;dashed=1;dashPattern=8 8;connectable=0;movable=0;editable=0;" value="" vertex="1">
                     <mxGeometry height="1620" width="1800" x="60" y="60" as="geometry" />
                 </mxCell>
                 <mxCell id="frame1" parent="1" style="rounded=1;arcSize=2;html=1;fillColor=none;strokeColor=#b3b3b3;dashed=1;dashPattern=8 8;connectable=0;movable=0;editable=0;" value="" vertex="1">
@@ -1979,7 +1982,202 @@
                 <mxCell id="fyk5E_dMJgB1VkvtvVn--3" edge="1" parent="1" source="m2_c113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;curveGeometry=1;html=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" target="m2_c163">
                     <mxGeometry relative="1" as="geometry" />
                 </mxCell>
-            </root>
+            <mxCell id="core_title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=16;strokeColor=none;fillColor=none;" value="Core (Singleton and Factory patterns)" vertex="1">
+    <mxGeometry x="4320" y="1460" width="500" height="30" as="geometry" />
+</mxCell>
+<mxCell id="core_session" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#f5f5f5;strokeColor=#333333;" value="Session" vertex="1">
+    <mxGeometry x="4320" y="1510" width="300" height="170" as="geometry" />
+</mxCell>
+<mxCell id="core_session_r0" parent="core_session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- currentUser: User" vertex="1">
+    <mxGeometry y="38" width="300" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_session_r1" parent="core_session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ login(user)" vertex="1">
+    <mxGeometry y="60" width="300" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_session_r2" parent="core_session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ logout()" vertex="1">
+    <mxGeometry y="82" width="300" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_session_r3" parent="core_session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ isLoggedIn(): boolean" vertex="1">
+    <mxGeometry y="104" width="300" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_session_r4" parent="core_session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ isAdmin(): boolean" vertex="1">
+    <mxGeometry y="126" width="300" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_session_r5" parent="core_session" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getCurrentUser(): Optional&lt;User&gt;" vertex="1">
+    <mxGeometry y="148" width="300" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#ffe6cc;strokeColor=#333333;" value="«Model»&lt;br&gt;AuthService" vertex="1">
+    <mxGeometry x="4680" y="1510" width="380" height="258" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r0" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="implements UserGateway, uses UserFactory" vertex="1">
+    <mxGeometry y="38" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r1" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- connection: Connection" vertex="1">
+    <mxGeometry y="60" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r2" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- userFactory: UserFactory" vertex="1">
+    <mxGeometry y="82" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r3" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ register(fullName, email, password, phone, role, channel): User" vertex="1">
+    <mxGeometry y="104" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r4" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ login(email, password): User" vertex="1">
+    <mxGeometry y="126" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r5" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ updateProfile(userId, fullName, phone, channel): User" vertex="1">
+    <mxGeometry y="148" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r6" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ changePassword(userId, current, newPassword)" vertex="1">
+    <mxGeometry y="170" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r7" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ findById(userId): Optional&lt;User&gt;" vertex="1">
+    <mxGeometry y="192" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r8" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ findActiveByRole(role): List&lt;User&gt;" vertex="1">
+    <mxGeometry y="214" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_auth_r9" parent="core_auth" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ setUserActive(userId, active)" vertex="1">
+    <mxGeometry y="236" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_db" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#dae8fc;strokeColor=#333333;" value="«Singleton»&lt;br&gt;Database" vertex="1">
+    <mxGeometry x="5140" y="1510" width="330" height="170" as="geometry" />
+</mxCell>
+<mxCell id="core_db_r0" parent="core_db" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- instance: Database {static}" vertex="1">
+    <mxGeometry y="38" width="330" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_db_r1" parent="core_db" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- connection: Connection" vertex="1">
+    <mxGeometry y="60" width="330" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_db_r2" parent="core_db" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- Database()" vertex="1">
+    <mxGeometry y="82" width="330" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_db_r3" parent="core_db" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getInstance(): Database {static}" vertex="1">
+    <mxGeometry y="104" width="330" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_db_r4" parent="core_db" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getConnection(): Connection" vertex="1">
+    <mxGeometry y="126" width="330" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_db_r5" parent="core_db" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ shutdown() {static}" vertex="1">
+    <mxGeometry y="148" width="330" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_factory" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#d5e8d4;strokeColor=#333333;" value="«Factory»&lt;br&gt;UserFactory" vertex="1">
+    <mxGeometry x="4680" y="1860" width="380" height="126" as="geometry" />
+</mxCell>
+<mxCell id="core_factory_r0" parent="core_factory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ createUser(role: Role): User" vertex="1">
+    <mxGeometry y="38" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_factory_r1" parent="core_factory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ createUser(id, fullName, email, passwordHash," vertex="1">
+    <mxGeometry y="60" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_factory_r2" parent="core_factory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="      role, phone, channel, active, createdAt): User" vertex="1">
+    <mxGeometry y="82" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_factory_r3" parent="core_factory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="role decides the subclass (switch)" vertex="1">
+    <mxGeometry y="104" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#333333;" value="«abstract»&lt;br&gt;User" vertex="1">
+    <mxGeometry x="4680" y="2060" width="380" height="280" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r0" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- id: int" vertex="1">
+    <mxGeometry y="38" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r1" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- fullName: String" vertex="1">
+    <mxGeometry y="60" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r2" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- email: String" vertex="1">
+    <mxGeometry y="82" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r3" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- passwordHash: String" vertex="1">
+    <mxGeometry y="104" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r4" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- phone: String" vertex="1">
+    <mxGeometry y="126" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r5" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- preferredChannel: CommunicationChannel" vertex="1">
+    <mxGeometry y="148" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r6" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="- active: boolean" vertex="1">
+    <mxGeometry y="170" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r7" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getRole(): Role {abstract}" vertex="1">
+    <mxGeometry y="192" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r8" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getVisibleModules(): List&lt;SystemModule&gt; {abstract}" vertex="1">
+    <mxGeometry y="214" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r9" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ hasModule(module): boolean" vertex="1">
+    <mxGeometry y="236" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_user_r10" parent="core_user" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ isAdmin(): boolean" vertex="1">
+    <mxGeometry y="258" width="380" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_admin" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#333333;" value="AdminUser" vertex="1">
+    <mxGeometry x="4320" y="2420" width="280" height="82" as="geometry" />
+</mxCell>
+<mxCell id="core_admin_r0" parent="core_admin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getRole(): ADMIN" vertex="1">
+    <mxGeometry y="38" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_admin_r1" parent="core_admin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getVisibleModules()" vertex="1">
+    <mxGeometry y="60" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_donor" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#333333;" value="DonorUser" vertex="1">
+    <mxGeometry x="4610" y="2420" width="280" height="82" as="geometry" />
+</mxCell>
+<mxCell id="core_donor_r0" parent="core_donor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getRole(): DONOR" vertex="1">
+    <mxGeometry y="38" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_donor_r1" parent="core_donor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getVisibleModules()" vertex="1">
+    <mxGeometry y="60" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_vol" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#333333;" value="VolunteerUser" vertex="1">
+    <mxGeometry x="4900" y="2420" width="280" height="82" as="geometry" />
+</mxCell>
+<mxCell id="core_vol_r0" parent="core_vol" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getRole(): VOLUNTEER" vertex="1">
+    <mxGeometry y="38" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_vol_r1" parent="core_vol" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getVisibleModules()" vertex="1">
+    <mxGeometry y="60" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_ben" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=38;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#fff2cc;strokeColor=#333333;" value="BeneficiaryUser" vertex="1">
+    <mxGeometry x="5190" y="2420" width="280" height="82" as="geometry" />
+</mxCell>
+<mxCell id="core_ben_r0" parent="core_ben" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getRole(): BENEFICIARY" vertex="1">
+    <mxGeometry y="38" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_ben_r1" parent="core_ben" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;html=1;fontSize=11;" value="+ getVisibleModules()" vertex="1">
+    <mxGeometry y="60" width="280" height="22" as="geometry" />
+</mxCell>
+<mxCell id="core_e1" edge="1" parent="1" source="core_auth" target="core_db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=open;endFill=0;strokeColor=#333333;exitX=1;exitY=0.25;entryX=0;entryY=0.25;" value="getInstance().getConnection()">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e2" edge="1" parent="1" source="core_auth" target="core_factory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=open;endFill=0;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="createUser()">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e3" edge="1" parent="1" source="core_factory" target="core_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="creates">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e4" edge="1" parent="1" source="core_admin" target="core_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=block;endFill=0;strokeColor=#333333;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e5" edge="1" parent="1" source="core_donor" target="core_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=block;endFill=0;strokeColor=#333333;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e6" edge="1" parent="1" source="core_vol" target="core_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=block;endFill=0;strokeColor=#333333;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e7" edge="1" parent="1" source="core_ben" target="core_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=block;endFill=0;strokeColor=#333333;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e8" edge="1" parent="1" source="core_auth" target="m5_m31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=block;endFill=0;strokeColor=#333333;exitX=0;exitY=0.85;entryX=1;entryY=0.5;" value="">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e9" edge="1" parent="1" source="core_session" target="core_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=open;endFill=0;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0;entryY=0.2;" value="holds">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+<mxCell id="core_e10" edge="1" parent="1" source="ca_proxy" target="core_session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;jumpSize=10;labelBackgroundColor=default;orthogonalLoop=1;jettySize=auto;html=1;dashed=0;endArrow=open;endFill=0;strokeColor=#333333;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="checks isAdmin()">
+    <mxGeometry relative="1" as="geometry" />
+</mxCell>
+</root>
         </mxGraphModel>
     </diagram>
 </mxfile>
